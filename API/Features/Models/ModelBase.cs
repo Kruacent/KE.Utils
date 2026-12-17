@@ -44,14 +44,14 @@ namespace KE.Utils.API.Features.Models
 
 
 
-        public static readonly PrimitiveSettings baseSettings = new(PrimitiveType.Cube, AdminToys.PrimitiveFlags.Visible, Color.white, Vector3.zero, Vector3.zero, Vector3.one, false);
+        public static readonly PrimitiveSettings baseSettings = new(PrimitiveToyType.Cube, AdminToys.PrimitiveFlags.Visible, Color.white, Vector3.zero, Vector3.zero, Vector3.one, false);
         protected virtual PrimitiveObjectToy CreatePrimitive(Transform parent, PrimitiveType type, Vector3 localPosition,Quaternion localRotation,Vector3 localScale,Color32 color,byte movementSmoothing = 0,bool collidable = true)
         {
             Primitive prim = Primitive.Create(baseSettings);
             
 
             prim.Transform.parent = parent;
-            prim.Type = type;
+            prim.Type = (PrimitiveToyType)type;
             prim.Transform.localPosition = localPosition;
             prim.Transform.localRotation = localRotation;
             prim.Transform.localScale = localScale;
@@ -84,7 +84,7 @@ namespace KE.Utils.API.Features.Models
 
         protected Light CreateLight(Transform parent, Vector3 localPosition, Quaternion localRotation, Vector3 localScale, Color32 color,LightType lightType,float intensity,float range)
         {
-            Light light = Light.Create(null, null, null, false);
+            Light light = Light.Create(spawn: false);
 
 
             light.Transform.parent = parent;
@@ -104,7 +104,7 @@ namespace KE.Utils.API.Features.Models
 
         protected InteractableToy CreateInteractable(Transform parent, Vector3 localPosition, Quaternion localRotation, Vector3 localScale, InvisibleInteractableToy.ColliderShape shape)
         {
-            InteractableToy interactable = InteractableToy.Create(parent, shape,0,false,false);
+            InteractableToy interactable = InteractableToy.Create(parent: parent, shape: shape, interactionDuration: 0, isLocked: false, spawn: false);
 
             interactable.Transform.localPosition = localPosition;
             interactable.Transform.localRotation = localRotation;

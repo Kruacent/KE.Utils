@@ -35,9 +35,9 @@ namespace KE.Utils.Quality.Tests
         internal void TestQuality()
         {
             Vector3 pos = RoleTypeId.Scp049.GetRandomSpawnLocation().Position;
-            Primitive c = Primitive.Create(pos);
+            Primitive c = Primitive.Create(position: pos);
             c.Color = Color.red;
-            Primitive c2 = Primitive.Create(pos + Vector3.one);
+            Primitive c2 = Primitive.Create(position: pos + Vector3.one);
             c2.Color = Color.green;
 
 
@@ -58,7 +58,7 @@ namespace KE.Utils.Quality.Tests
             float maxSpread = 5;
             for (int i = 0; i < count; i++)
             {
-                Primitive c = Primitive.Create(pos + new Vector3(UnityEngine.Random.Range(0f, maxSpread), UnityEngine.Random.Range(0f, maxSpread), UnityEngine.Random.Range(0f, maxSpread)), scale: scale);
+                Primitive c = Primitive.Create(position: pos + new Vector3(UnityEngine.Random.Range(0f, maxSpread), UnityEngine.Random.Range(0f, maxSpread), UnityEngine.Random.Range(0f, maxSpread)), scale: scale);
                 QualityHandler.QualityToysHandler.SetQuality(c, Enums.ModelQuality.Medium);
             }
             QualityHandler.QualityToysHandler.Sync();

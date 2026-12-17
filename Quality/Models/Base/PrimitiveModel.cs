@@ -12,7 +12,7 @@ namespace KE.Utils.Quality.Models.Base
         public PrimitiveModel(PrimitiveType type, Vector3? scale, Color? color,Vector3 localPosition,Quaternion localRotation) : base(localPosition, localRotation)
         {
             
-            Primitive prim = Primitive.Create(type, null, null, scale, false, color);
+            Primitive prim = Primitive.Create(scale: scale, type: (AdminToys.PrimitiveToyType)type, color: color, spawn: false);
             prim.Collidable = false;
             _toy = prim;
         }
@@ -20,7 +20,7 @@ namespace KE.Utils.Quality.Models.Base
         public override object Clone()
         {
             Primitive prim = _toy as Primitive;
-            return new PrimitiveModel(prim.Type, prim.Scale, prim.Color, LocalPosition, LocalRotation);
+            return new PrimitiveModel((PrimitiveType)prim.Type, prim.Scale, prim.Color, LocalPosition, LocalRotation);
         }
     }
 }

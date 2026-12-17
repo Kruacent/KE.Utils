@@ -1,5 +1,4 @@
-﻿using Discord;
-using Exiled.API.Features;
+﻿using Exiled.API.Features;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,7 +7,7 @@ using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
-using static Subtitles.SubtitleCategory;
+using Exiled.API.Enums;
 
 namespace KE.Utils.API.Features
 {

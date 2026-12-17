@@ -9,6 +9,7 @@ using ProjectMER.Features.Enums;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using InventorySystem.Items;
 
 namespace KE.Utils.API.Map
 {
@@ -17,7 +18,7 @@ namespace KE.Utils.API.Map
         public static Dictionary<ZoneType, HashSet<DoorVariant>> AdditionalDoors { get; } = new();
 
 
-
+        /*
         public static DoorVariant GetDoorPrefab(DoorType doortype)
         {
             return doortype switch
@@ -169,6 +170,6 @@ namespace KE.Utils.API.Map
             NetworkServer.Spawn(br.gameObject);
             return br;
         }
-
+        */
     }
 }

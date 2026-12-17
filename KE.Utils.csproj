@@ -6,11 +6,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="ExMod.Exiled" Version="9.15.2" />
+		<PackageReference Include="ExMod.Exiled" Version="10.0.0-beta1" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	</ItemGroup>
 
 	<ItemGroup>
+		<Reference Include="Northwood.SCPSL" HintPath="$(EXILED_REFERENCES)\Northwood.SCPSL.dll" Publicize="true" />
 		<Reference Include="Assembly-CSharp-firstpass" HintPath="$(EXILED_REFERENCES)\Assembly-CSharp-firstpass.dll" />
 		<Reference Include="HintServiceMeow" HintPath="$(EXILED_REFERENCES)\HintServiceMeow-Exiled.dll" />
 		<Reference Include="RueI" HintPath="$(EXILED_REFERENCES)\RueI.dll" />
@@ -23,17 +24,22 @@
 		<Reference Include="UnityEngine.PhysicsModule" HintPath="$(EXILED_REFERENCES)\UnityEngine.PhysicsModule.dll" />
 		<Reference Include="Mirror" HintPath="$(EXILED_REFERENCES)\Mirror.dll" />
 		<Reference Include="Pooling" HintPath="$(EXILED_REFERENCES)\Pooling.dll" />
+		<Reference Include="DigitalDust" HintPath="$(EXILED_REFERENCES)\DigitalDust.dll" />
+		<Reference Include="CommandSystem.Core" HintPath="$(EXILED_REFERENCES)\CommandSystem.Core.dll" />
+		<Reference Include="LabApi" HintPath="$(EXILED_REFERENCES)\LabApi.dll" />
 	</ItemGroup>
 
 	<PropertyGroup Condition=" '$(OS)' == 'Windows_NT' ">
 		<PostBuildEvent>
 			if not "$(EXILED_DEV_REFERENCES)"=="" copy /y "$(OutputPath)$(AssemblyName).dll" "$(EXILED_DEV_REFERENCES)\Plugins\"
+			if not "$(EXILED_DEV_REFERENCES)"=="" copy /y "$(OutputPath)$(AssemblyName).dll" "$(EXILED_DEV_REFERENCES)\Plugins\dependencies\"
 			if not "$(EXILED_REFERENCES)"=="" copy /y "$(OutputPath)$(AssemblyName).dll" "$(EXILED_REFERENCES)"
 		</PostBuildEvent>
 	</PropertyGroup>
 	<PropertyGroup Condition=" '$(OS)' == 'Unix' ">
 		<PostBuildEvent>
 			if [[ ! -z "$EXILED_DEV_REFERENCES" ]]; then cp "$(OutputPath)$(AssemblyName).dll" "$EXILED_DEV_REFERENCES/Plugins/"; fi
+			if [[ ! -z "$EXILED_DEV_REFERENCES" ]]; then cp "$(OutputPath)$(AssemblyName).dll" "$EXILED_DEV_REFERENCES/Plugins/dependencies/"; fi
 			if [[ ! -z "$EXILED_REFERENCES" ]]; then cp "$(OutputPath)$(AssemblyName).dll" "$EXILED_REFERENCES"; fi
 		</PostBuildEvent>
 	</PropertyGroup>
